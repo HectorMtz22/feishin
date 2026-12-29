@@ -61,10 +61,22 @@ Always move the old app away first, because `ditto` merges into an existing app 
 - The media keys work.
 - Discord shows the song and its cover.
 
-Once everything works, delete the backup:
+## 6. Push to your fork
+
+Once everything works, upload the updated branch and delete the backup:
 
 ```sh
+git push --force-with-lease fork hardening/no-telemetry-app-sandbox
 git branch -D backup/before-update
+```
+
+The rebase rewrites the commits, so a normal push is rejected. Do not run `git pull` between the rebase and this push, because it mixes the old commits back in.
+
+`origin` is the official project and `fork` is your copy. On a new clone of your fork, set them up first:
+
+```sh
+git remote rename origin fork
+git remote add origin https://github.com/jeffvli/feishin.git
 ```
 
 ## Troubleshooting
