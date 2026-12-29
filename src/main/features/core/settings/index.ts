@@ -14,6 +14,7 @@ import Store from 'electron-store';
 import { promises as fs, watch as fsWatch } from 'fs';
 import path from 'path';
 
+import { isMacSandbox } from '/@/main/env';
 import log from '/@/main/logger';
 import { Platform, type TitleTheme } from '/@/shared/types/types';
 
@@ -108,9 +109,10 @@ export const store = new Store<any>({
     defaults: {
         disable_auto_updates: false,
         enableNeteaseTranslation: false,
-        global_media_hotkeys: true,
+        // Global media hotkeys need the Accessibility permission, which sandboxed apps cannot use
+        global_media_hotkeys: !isMacSandbox(),
         lyrics: ['NetEase', 'lrclib.net'],
-        mediaSession: false,
+        mediaSession: isMacSandbox(),
         playbackType: 'web',
         should_prompt_accessibility: true,
         shown_accessibility_warning: false,

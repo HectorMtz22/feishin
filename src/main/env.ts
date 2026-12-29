@@ -1,5 +1,10 @@
 export const disableAutoUpdates = () => {
-    return process.env['DISABLE_AUTO_UPDATES'];
+    return process.env['DISABLE_AUTO_UPDATES'] || isMacSandbox();
+};
+
+// True for the Electron MAS build variant, which runs inside the Apple App Sandbox
+export const isMacSandbox = () => {
+    return Boolean(process.mas);
 };
 
 export const isMacOS = () => {

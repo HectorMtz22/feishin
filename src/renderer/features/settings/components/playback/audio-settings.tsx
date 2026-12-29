@@ -27,6 +27,7 @@ import { PlayerStatus, PlayerType } from '/@/shared/types/types';
 
 const ipc = isElectron() ? window.api.ipc : null;
 const mpvPlayer = isElectron() ? window.api.mpvPlayer : null;
+const isMacSandbox = isElectron() ? window.api.utils.isMacSandbox() : false;
 
 const getAudioDevices = async () => {
     const devices = await navigator.mediaDevices.enumerateDevices();
@@ -124,7 +125,8 @@ export const AudioSettings = memo(() => {
     // Dynamically build the options for the dropdown
     const selectData = [
         {
-            disabled: !isElectron(),
+            // The App Sandbox cannot launch an external mpv binary
+            disabled: !isElectron() || isMacSandbox,
             label: 'MPV',
             value: PlayerType.LOCAL,
         },

@@ -9,7 +9,7 @@ import type {
     WriteSongTagsBatchResult,
 } from '../shared/types/tag-editor';
 
-import { disableAutoUpdates, isLinux, isMacOS, isWindows } from '../main/env';
+import { disableAutoUpdates, isLinux, isMacOS, isMacSandbox, isWindows } from '../main/env';
 
 const openItem = async (path: string) => {
     return ipcRenderer.invoke('open-item', path);
@@ -181,6 +181,7 @@ export const utils = {
     getCustomCss,
     isLinux,
     isMacOS,
+    isMacSandbox,
     isWindows,
     mainMessageListener,
     offBatchProgress,

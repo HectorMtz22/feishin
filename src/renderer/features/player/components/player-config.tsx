@@ -43,6 +43,7 @@ import { Text } from '/@/shared/components/text/text';
 import { CrossfadeStyle, PlayerStatus, PlayerStyle, PlayerType } from '/@/shared/types/types';
 
 const ipc = isElectron() ? window.api.ipc : null;
+const isMacSandbox = isElectron() ? window.api.utils.isMacSandbox() : false;
 
 export const PlayerConfig = () => {
     const { t } = useTranslation();
@@ -259,7 +260,8 @@ const AudioPlayerTypeConfig = () => {
                 comboboxProps={{ withinPortal: false }}
                 data={[
                     {
-                        disabled: !isElectron(),
+                        // The App Sandbox cannot launch an external mpv binary
+                        disabled: !isElectron() || isMacSandbox,
                         label: 'MPV',
                         value: PlayerType.LOCAL,
                     },

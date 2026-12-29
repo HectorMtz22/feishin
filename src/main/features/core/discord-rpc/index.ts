@@ -1,15 +1,35 @@
 import { Client, SetActivity } from '@xhayper/discord-rpc';
 import { ipcMain } from 'electron';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
+import { isMacSandbox } from '/@/main/env';
 import log from '/@/main/logger';
 
 const FEISHIN_DISCORD_APPLICATION_ID = '1165957668758900787';
 
 let client: Client | null = null;
 
+// Inside the App Sandbox TMPDIR points at the app container, so the directory holding Discord's
+// socket is recorded at build time by scripts/sign-mac-sandbox.mjs
+const getSandboxTransport = () => {
+    const socketDir = readFileSync(join(process.resourcesPath, 'discord-ipc-dir'), 'utf8');
+
+    return {
+        pathList: [
+            {
+                format: (id: number) => join(socketDir, `discord-ipc-${id}`),
+                platform: ['darwin' as const],
+            },
+        ],
+        type: 'ipc' as const,
+    };
+};
+
 const createClient = async (clientId?: string) => {
     client = new Client({
         clientId: clientId || FEISHIN_DISCORD_APPLICATION_ID,
+        ...(isMacSandbox() && { transport: getSandboxTransport() }),
     });
 
     await client.login();

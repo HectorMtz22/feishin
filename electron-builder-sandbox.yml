@@ -1,0 +1,14 @@
+# macOS build that runs inside the Apple App Sandbox. Uses Electron's MAS variant, because the
+# regular macOS variant cannot run with the App Sandbox enabled. See docs/MACOS_SANDBOX.md.
+extends: electron-builder.yml
+artifactName: ${productName}-${version}-mac-sandbox-${arch}.${ext}
+mac:
+    # The .icon format requires Xcode 26 to compile
+    icon: assets/icons/1024x1024.png
+mas:
+    target: mas
+    type: distribution
+    # Signed ad-hoc by the afterPack hook, electron-builder requires an Apple Team ID here
+    identity: null
+afterPack: scripts/sign-mac-sandbox.mjs
+publish: null

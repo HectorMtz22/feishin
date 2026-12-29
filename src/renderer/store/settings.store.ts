@@ -1298,6 +1298,9 @@ const getPlatformDefaultWindowBarStyle = (): Platform => {
     return Platform.WEB;
 };
 
+// Media keys in the macOS App Sandbox only work through Media Session
+const isMacSandbox = Boolean(utils?.isMacSandbox());
+
 const platformDefaultWindowBarStyle: Platform = getPlatformDefaultWindowBarStyle();
 
 const initialState: SettingsState = {
@@ -1485,7 +1488,7 @@ const initialState: SettingsState = {
             zoomIn: { allowGlobal: true, hotkey: '', isGlobal: false },
             zoomOut: { allowGlobal: true, hotkey: '', isGlobal: false },
         },
-        globalMediaHotkeys: true,
+        globalMediaHotkeys: !isMacSandbox,
     },
     lists: {
         ['albumDetail']: {
@@ -2106,7 +2109,7 @@ const initialState: SettingsState = {
             preamp: 0,
         },
         filters: [],
-        mediaSession: false,
+        mediaSession: isMacSandbox,
         mpvAudioDeviceId: undefined,
         mpvExtraParameters: [],
         mpvProperties: {

@@ -2,10 +2,13 @@ import { BrowserWindow, globalShortcut, systemPreferences } from 'electron';
 
 import { store } from '../settings';
 
-import { isLinux, isMacOS } from '/@/main/env';
+import { isLinux, isMacOS, isMacSandbox } from '/@/main/env';
 import { PlayerType } from '/@/shared/types/types';
 
 export const enableMediaKeys = (window: BrowserWindow | null) => {
+    // The App Sandbox blocks the Accessibility permission; media keys go through Media Session
+    if (isMacSandbox()) return;
+
     if (isMacOS()) {
         const shouldPrompt = store.get('should_prompt_accessibility', true) as boolean;
         const shownWarning = store.get('shown_accessibility_warning', false) as boolean;
