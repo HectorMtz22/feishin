@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import { api } from '/@/renderer/api';
 import { useItemImageUrl } from '/@/renderer/components/item-image/item-image';
+import { findPublicCover } from '/@/renderer/features/discord-rpc/find-public-cover';
 import { usePlayerEvents } from '/@/renderer/features/player/audio-player/hooks/use-player-events';
 import {
     useIsRadioActive,
@@ -295,6 +296,10 @@ export const useDiscordRpc = () => {
                 }
             }
 
+            if (discordSettings.findPublicCovers && !activity.largeImageKey && song) {
+                activity.largeImageKey = (await findPublicCover(song)) ?? undefined;
+            }
+
             if (
                 activity.largeImageKey === undefined &&
                 lastfmApiKey &&
@@ -346,6 +351,7 @@ export const useDiscordRpc = () => {
             discordRpc?.setActivity(activity);
         },
         [
+            discordSettings.findPublicCovers,
             discordSettings.showAsListening,
             discordSettings.showServerImage,
             discordSettings.showStateIcon,

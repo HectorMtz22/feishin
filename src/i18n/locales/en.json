@@ -925,6 +925,8 @@
         "discordDisplayType_description": "Changes what you are listening to in your status",
         "discordDisplayType_songname": "Song name",
         "discordDisplayType": "{{discord}} presence display type",
+        "discordFindPublicCovers": "Find {{discord}} cover art online",
+        "discordFindPublicCovers_description": "Look up covers on iTunes, then Cover Art Archive. No account or public server needed. Sends the artist, album and song name to Apple, or the MusicBrainz album ID to Cover Art Archive",
         "discordIdleStatus_description": "When enabled, update status while player is idle",
         "discordIdleStatus": "Show rich presence idle status",
         "discordLinkType_description": "Adds {{lastfm}} or {{musicbrainz}} links to {{discord}} rich presence. {{musicbrainz}} is the most accurate but requires tags and doesn't provide artist links while {{lastfm}} should always provide a link. Makes no extra network requests",

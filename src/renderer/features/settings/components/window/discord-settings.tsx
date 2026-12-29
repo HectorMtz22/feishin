@@ -236,6 +236,28 @@ export const DiscordSettings = memo(() => {
         },
         {
             control: (
+                <Switch
+                    checked={settings.findPublicCovers}
+                    onChange={(e) => {
+                        setSettings({
+                            discord: {
+                                findPublicCovers: e.currentTarget.checked,
+                            },
+                        });
+                    }}
+                />
+            ),
+            description: t('setting.discordFindPublicCovers', {
+                context: 'description',
+                discord: 'Discord',
+            }),
+            isHidden: !isElectron(),
+            title: t('setting.discordFindPublicCovers', {
+                discord: 'Discord',
+            }),
+        },
+        {
+            control: (
                 <TextInput
                     defaultValue={generalSettings.lastfmApiKey}
                     onBlur={(e) => {
